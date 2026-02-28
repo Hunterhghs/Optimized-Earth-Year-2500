@@ -118,7 +118,8 @@ nav.scrolled { background: rgba(2,8,16,0.94); }
 
 #hero {
   position: relative; min-height: 100vh;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  padding-top: calc(var(--nav-h) + 14vh);
   text-align: center; overflow: hidden;
   background: radial-gradient(ellipse at 50% 55%, #0a1f40 0%, #040c1e 40%, var(--bg) 75%);
 }
@@ -128,41 +129,6 @@ nav.scrolled { background: rgba(2,8,16,0.94); }
   pointer-events: none;
 }
 
-.hero-sphere-wrap {
-  position: relative; z-index: 1;
-  margin-bottom: 48px;
-  animation: heroFadeIn 1.8s ease forwards;
-}
-
-.hero-sphere {
-  width: 180px; height: 180px; border-radius: 50%;
-  background: radial-gradient(circle at 38% 38%,
-    #1e6aaa 0%, #0f4070 30%, #061e40 60%, #020810 100%);
-  box-shadow:
-    0 0 0 1px rgba(74,159,212,0.18),
-    0 0 40px rgba(74,159,212,0.22),
-    0 0 90px rgba(74,159,212,0.1),
-    0 0 180px rgba(10,50,120,0.12);
-  margin: 0 auto;
-  position: relative;
-  animation: spherePulse 7s ease-in-out infinite;
-}
-
-.hero-sphere::before {
-  content: '';
-  position: absolute; inset: -16px; border-radius: 50%;
-  border: 1px solid rgba(74,159,212,0.12);
-}
-.hero-sphere::after {
-  content: '';
-  position: absolute; inset: -32px; border-radius: 50%;
-  border: 1px solid rgba(74,159,212,0.06);
-}
-
-@keyframes spherePulse {
-  0%, 100% { box-shadow: 0 0 0 1px rgba(74,159,212,0.18), 0 0 40px rgba(74,159,212,0.22), 0 0 90px rgba(74,159,212,0.1), 0 0 180px rgba(10,50,120,0.12); }
-  50%       { box-shadow: 0 0 0 1px rgba(74,159,212,0.28), 0 0 55px rgba(74,159,212,0.32), 0 0 120px rgba(74,159,212,0.15), 0 0 220px rgba(10,50,120,0.2); }
-}
 
 @keyframes heroFadeIn {
   from { opacity: 0; transform: translateY(20px); }
